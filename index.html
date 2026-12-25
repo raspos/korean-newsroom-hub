@@ -1,3 +1,72 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f5"><meta name="description" content="공식 데이터 취재 KOREAN NEWSROOM과 출고 전 기사 검증 RED PEN의 소개 및 설치 가이드"><link rel="canonical" href="https://newsroom.databrew.co.kr/" /><title>KOREAN NEWSROOM HUB — AI 취재 도구</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./assets/hub-20261130.css"><script>if(['#overview','#why','#connect','#cases','#tools','#status','#data-sources'].includes(location.hash))location.replace('./newsroom.html'+location.hash);</script></head><body><a class="skip" href="#main">본문 바로가기</a><header><div class="wrap nav"><a class="brand" href="./"><span class="mark" aria-hidden="true">N</span><span>KOREAN<br>NEWSROOM HUB</span></a><span class="nav-label">AI JOURNALISM TOOLKIT</span></div></header><main class="wrap" id="main"><section class="hero"><p class="eyebrow">TWO TOOLS. ONE NEWSROOM.</p><h1>취재부터 출고까지.</h1><p>기자를 위한 두 가지 ChatGPT 플러그인. 원하는 도구를 선택하세요.</p></section><div class="grid"><article class="tool" id="newsroom"><div class="tool-top"><span class="stage">01 / 취재 · RESEARCH</span><span class="status">승인 계정 시험 운영</span></div><h2>KOREAN<br>NEWSROOM</h2><h3>공식 데이터 취재</h3><p class="desc">한국은행·통계청·금융 통계와 기업공시를 조회하고 비교합니다. 숫자의 출처와 기준을 확인하세요.</p><ul class="features"><li>ECOS</li><li>KOSIS</li><li>OpenDART</li><li>금융·부동산</li></ul><hr class="rule"><p class="install-label">설치 방법</p><ol class="mini"><li>ChatGPT에서 MCP 서버 추가</li><li>OAuth 로그인 및 가입</li><li>운영자 승인 후 질문 시작</li></ol><p class="note">기관 API 키 불필요 · 이용자 가입 및 승인 필요</p><div class="actions"><a class="btn" href="./install-guide.html">설치 가이드 <span>→</span></a><a class="btn secondary" href="./newsroom.html">기능 소개 · 활용 예시 <span>↗</span></a></div></article><article class="tool red" id="redpen"><div class="tool-top"><span class="stage">02 / 출고 · AUDIT</span><span class="status">공개 합성 데모</span></div><h2>RED PEN<br><span style="font-size:.58em;letter-spacing:-.02em">AI JOURNALISM AUDITOR</span></h2><h3>출고 전 기사 검증</h3><p class="desc">기사의 숫자·계산·인용을 근거와 대조합니다. 논리와 맥락 검토 의견은 사실 오류와 구분합니다.</p><ul class="features"><li>숫자·계산</li><li>기록·인용</li><li>논리·맥락</li></ul><hr class="rule"><p class="install-label">설치 방법</p><ol class="mini"><li>ChatGPT에서 MCP 서버 추가</li><li>인증 없이 데모 연결</li><li>합성 기사 감사 실행</li></ol><p class="note">실제 원고 입력 미지원 · 인증 운영 준비 중</p><div class="actions"><a class="btn" href="./redpen-guide.html">설치 가이드 <span>→</span></a><a class="btn secondary" href="https://redpen-auditor.onrender.com/preview">브라우저 데모 체험 <span>↗</span></a></div></article></div></main><footer><div class="wrap footer-row"><span>KOREAN NEWSROOM HUB · 기자를 위한 AI 취재 도구</span><a href="./">HUB 홈 ↗</a></div></footer><script>document.addEventListener('click',async function(e){const b=e.target.closest('[data-copy]');if(!b)return;const v=document.getElementById(b.dataset.copy).textContent.trim();try{await navigator.clipboard.writeText(v);document.getElementById('copy-status').textContent='복사했습니다.';b.textContent='복사 완료';setTimeout(()=>b.textContent='복사',1800)}catch{window.prompt('아래 내용을 복사하세요.',v)}});</script><script defer src="/databrew-analytics.js?v=61f3b92d539c"></script>
+<script>
+/* databrew public project counter v1 — one browser per KST day. */
+(() => {
+  'use strict';
+  const host = location.hostname;
+  const project = host.endsWith('.databrew.co.kr') ? host.slice(0,-15) : '';
+  if (!/^[a-z0-9-]+$/.test(project) || project === 'www' ||
+      /^\/(?:admin|control|studio|api)(?:\/|$)/i.test(location.pathname) ||
+      window.top !== window || document.querySelector('[data-databrew-project-counter]')) return;
+  const query = new URLSearchParams(location.search);
+  if (query.has('preview') || query.has('debug')) return;
+  const prefix = 'raspos_databrew_project_' + project.replace(/-/g,'_');
+  const totalKey = project === 'governor' ? 'raspos_bok_governor_total_v1' : prefix + '_total_v1';
+  const api = 'https://countapi.mileshilliard.com/api/v1/';
+  const cookieDenied = () => /(?:^|;\s*)databrew_analytics_(?:admin=1|consent=denied)(?:;|$)/.test(document.cookie);
+  const canCount = () => !cookieDenied() && !navigator.webdriver && !navigator.globalPrivacyControl &&
+    navigator.doNotTrack !== '1' && window.doNotTrack !== '1' &&
+    !/bot|spider|crawler|preview|headless|lighthouse|prerender/i.test(navigator.userAgent);
+  const row = document.createElement('div');
+  row.dataset.databrewProjectCounter = 'v1';
+  row.hidden = true;
+  row.setAttribute('aria-label','프로젝트 방문 수');
+  row.title = '한국 시간 기준 브라우저당 하루 한 번 · 누적은 카운터 집계 시작 이후';
+  row.style.cssText = 'box-sizing:border-box;max-width:100%;padding:8px 16px;text-align:center;font:500 12px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.8;color:inherit;overflow-wrap:anywhere';
+  document.body.appendChild(row);
+  const day = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10).replace(/-/g,'');
+  let busy=false,last=0;
+  async function read(key, hit) {
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),7000);
+    try {
+      const r = await fetch(api+(hit?'hit/':'get/')+encodeURIComponent(key),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+      if(!r.ok) return null;
+      const data=await r.json();
+      return Number.isSafeInteger(data.value)&&data.value>=0 ? data.value : null;
+    } catch { return null; } finally {clearTimeout(timer);}
+  }
+  async function update(){
+    if(busy || document.visibilityState!=='visible' || Date.now()-last<30000 || cookieDenied()) return;
+    busy=true;
+    const d=day();
+    const localKey=prefix+'_counted_v1';
+    const run=async()=>{
+      let hit=false;
+      if(canCount()) try {
+        if(localStorage.getItem(localKey)!==d){
+          localStorage.setItem(localKey,d);
+          hit=true;
+        }
+      } catch {}
+      const [today,total]=await Promise.all([read(prefix+'_d_'+d,hit),read(totalKey,hit)]);
+      if(today!==null && total!==null && total>=today){
+        row.textContent='오늘 방문 '+today.toLocaleString('ko-KR')+' · 누적 방문 '+total.toLocaleString('ko-KR');
+        row.hidden=false;
+      } else if(total!==null){
+        row.textContent='누적 방문 '+total.toLocaleString('ko-KR');
+        row.hidden=false;
+      }
+      last=Date.now();
+    };
+    try { if(navigator.locks) await navigator.locks.request(localKey,run); else await run(); }
+    catch {} finally {busy=false;}
+  }
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('pageshow',update);
+  window.addEventListener('online',update);
+  update();
+})();
+</script>
 </body></html>
